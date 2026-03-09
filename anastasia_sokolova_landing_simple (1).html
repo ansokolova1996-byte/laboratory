@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Соколова Анастасия — лабораторный консалтинг</title>
+  <style>
+    :root {
+      --bg: #f4f8fb;
+      --card: #ffffff;
+      --text: #24324a;
+      --muted: #66758f;
+      --line: #e6edf5;
+      --accent-1: #5b5bd6;
+      --accent-2: #7a5ce5;
+      --accent-3: #39c7d9;
+      --accent-soft: #eefbfc;
+      --accent-soft-2: #f3efff;
+      --shadow: 0 18px 50px rgba(82, 101, 145, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section { padding: 72px 0; }
+    .section-title {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.12;
+    }
+    .section-label {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--accent-3);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .section-text {
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .header {
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+      padding-top: 18px;
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 24px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+    .brand__name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .brand__role {
+      margin: 2px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav a:hover { color: var(--accent-3); }
+
+    .hero {
+      padding: 34px 0 20px;
+    }
+    .hero__box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 36px;
+      padding: 56px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      box-shadow: 0 22px 60px rgba(90, 105, 200, 0.28);
+    }
+    .hero__box::before,
+    .hero__box::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      filter: blur(8px);
+    }
+    .hero__box::before {
+      width: 260px;
+      height: 260px;
+      left: -40px;
+      top: 30px;
+    }
+    .hero__box::after {
+      width: 320px;
+      height: 320px;
+      right: -60px;
+      top: -20px;
+    }
+    .hero__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .hero__badge {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 16px;
+      background: rgba(255,255,255,0.16);
+      border-radius: 999px;
+      color: #fff;
+      font-size: 14px;
+    }
+    .hero h1 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.08;
+    }
+    .hero__text {
+      margin: 18px 0 0;
+      max-width: 740px;
+      color: rgba(255,255,255,0.92);
+      font-size: 18px;
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn--white {
+      background: #fff;
+      color: var(--text);
+    }
+    .btn--ghost {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.28);
+      color: #fff;
+    }
+    .hero-card {
+      padding: 24px;
+      background: rgba(255,255,255,0.94);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card__title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .hero-card__item {
+      padding: 14px 16px;
+      background: #f8fbff;
+      border: 1px solid #edf2f8;
+      border-radius: 18px;
+      font-size: 14px;
+      color: #44516a;
+    }
+    .hero-card__item + .hero-card__item { margin-top: 10px; }
+
+    .stats {
+      margin-top: -20px;
+      position: relative;
+      z-index: 3;
+    }
+    .stats__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .stat {
+      background: var(--card);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .stat__value {
+      color: var(--accent-1);
+      font-weight: 800;
+      font-size: 32px;
+    }
+    .stat__label {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .about__grid,
+    .contacts__grid,
+    .publications__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .benefits,
+    .services,
+    .steps,
+    .portfolio,
+    .publications-list,
+    .contacts-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .benefits { grid-template-columns: repeat(2, 1fr); }
+    .services { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .portfolio { grid-template-columns: repeat(3, 1fr); }
+
+    .benefit,
+    .service,
+    .step,
+    .portfolio-card,
+    .publication,
+    .contact,
+    .resume-box {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .benefit__num,
+    .step__num {
+      font-size: 54px;
+      line-height: 1;
+      font-weight: 800;
+      color: #e6edf8;
+    }
+
+    .service__tags,
+    .portfolio-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1b8d99;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tag--violet {
+      background: var(--accent-soft-2);
+      color: #6d54c7;
+    }
+
+    .portfolio-card__cover {
+      height: 170px;
+      margin: -26px -26px 20px;
+      border-radius: 24px 24px 20px 20px;
+      background: linear-gradient(135deg, #dff7fb, #e8f0ff, #f2eaff);
+    }
+
+    .resume-box {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent-3), var(--accent-1));
+    }
+    .resume-box p,
+    .resume-box .muted-light { color: rgba(255,255,255,0.9); }
+
+    .publication,
+    .contact {
+      border: 1px solid var(--line);
+      box-shadow: none;
+      transition: 0.2s ease;
+    }
+    .publication:hover,
+    .contact:hover {
+      transform: translateY(-2px);
+      border-color: #d7e5f6;
+      box-shadow: var(--shadow);
+    }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 14px; }
+    .mb-0 { margin-bottom: 0; }
+    .mt-0 { margin-top: 0; }
+
+    .footer {
+      padding: 28px 0 46px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* ===== УДОБНЫЕ ПОДСКАЗКИ ДЛЯ РЕДАКТИРОВАНИЯ ===== */
+    .helper {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #f8fbfd;
+      border: 1px dashed #cfe3ec;
+      border-radius: 16px;
+      color: #5e7485;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero__grid,
+      .about__grid,
+      .contacts__grid,
+      .publications__grid,
+      .services,
+      .portfolio,
+      .steps,
+      .benefits,
+      .stats__grid {
+        grid-template-columns: 1fr;
+      }
+      .hero__box { padding: 32px 24px; }
+      .header__inner {
+        border-radius: 28px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .section { padding: 56px 0; }
+      .card,
+      .benefit,
+      .service,
+      .step,
+      .portfolio-card,
+      .publication,
+      .contact,
+      .resume-box { padding: 22px; }
+      .hero h1 { font-size: 34px; }
+      .hero__text,
+      .section-text { font-size: 16px; }
+      .container { width: min(var(--container), calc(100% - 20px)); }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    ============================================================
+    КАК РЕДАКТИРОВАТЬ ЭТОТ ЛЕНДИНГ
+    ============================================================
+    1. Меняйте текст в объекте DATA ниже.
+    2. Добавляйте кейсы в portfolio, публикации в publications.
+    3. Вставьте свою ссылку на HH в поле hhLink.
+    4. Откройте файл в браузере — всё уже готово.
+    5. Для релиза достаточно загрузить ЭТОТ ОДИН html-файл на хостинг.
+    ============================================================
+  -->
+
+  <div class="header">
+    <div class="container">
+      <div class="header__inner">
+        <div class="brand">
+          <p class="brand__name" id="brand-name">Соколова Анастасия</p>
+          <p class="brand__role" id="brand-role">Лабораторный консалтинг • СМК • Аттестация</p>
+        </div>
+        <nav class="nav">
+          <a href="#about">Обо мне</a>
+          <a href="#services">Услуги</a>
+          <a href="#portfolio">Портфолио</a>
+          <a href="#publications">Публикации</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero__box">
+          <div class="hero__grid">
+            <div>
+              <div class="hero__badge">Консалтинг для испытательных и производственных лабораторий</div>
+              <h1 id="hero-title"></h1>
+              <p class="hero__text" id="hero-text"></p>
+              <div class="hero__actions">
+                <a class="btn btn--white" id="email-button" href="#">Написать на почту</a>
+                <a class="btn btn--ghost" id="phone-button" href="#">Позвонить</a>
+              </div>
+            </div>
+            <div class="hero-card">
+              <img id="profile-photo" src="" alt="Соколова Анастасия" style="width: 100%; height: 320px; object-fit: cover; border-radius: 22px; margin-bottom: 18px;" />
+              <p class="hero-card__title">Ключевые компетенции</p>
+              <div id="hero-expertise"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container">
+        <div class="stats__grid" id="stats-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about__grid">
+        <div class="card">
+          <span class="section-label">Обо мне</span>
+          <h2 class="section-title">Научная база и сильный практический опыт</h2>
+          <div id="about-text"></div>
+          <div class="helper">
+            Здесь можно быстро менять позиционирование: например, добавить отрасли, географию проектов или формат сотрудничества.
+          </div>
+        </div>
+        <div class="benefits" id="benefits-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <span class="section-label">Услуги</span>
+        <h2 class="section-title">Решения, которые помогают лаборатории работать устойчиво</h2>
+        <p class="section-text">
+          Структура уже готова под продажу услуг: вы можете просто менять названия, описания и набор тегов без переработки дизайна.
+        </p>
+        <div class="services" id="services-list" style="margin-top: 28px"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="section-label">Как строится работа</span>
+        <h2 class="section-title">Понятный путь от задачи к результату</h2>
+        <div class="steps" id="steps-list" style="margin-top: 28px"></div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <span class="section-label">Портфолио</span>
+        <h2 class="section-title">Кейсы, которые можно быстро пополнять</h2>
+        <p class="section-text">
+          Добавляйте сюда новые проекты, результаты, фото, ссылки на документы, отзывы и цифры. Секция уже подготовлена для регулярного обновления.
+        </p>
+        <div class="portfolio" id="portfolio-list" style="margin-top: 28px"></div>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <div class="container publications__grid">
+        <div class="card">
+          <span class="section-label" style="color: var(--accent-2)">Публикации</span>
+          <h2 class="section-title">Научные публикации и экспертные материалы</h2>
+          <div class="publications-list" id="publications-list" style="margin-top: 22px"></div>
+          <div class="helper">
+            Для добавления новой публикации просто скопируйте один объект в массиве <strong>publications</strong> и вставьте новую ссылку. На сайте ссылка будет отображаться кнопкой.
+          </div>
+        </div>
+        <div style="display: grid; gap: 18px">
+          <div class="resume-box">
+            <span class="section-label muted-light" style="color: rgba(255,255,255,0.78)">Резюме</span>
+            <h3 class="section-title" style="font-size: 34px; margin-top: 0">Ссылка на HeadHunter</h3>
+            <p class="small">
+              Здесь размещается актуальная ссылка на резюме. Кнопка уже кликабельна — достаточно подставить ваш URL.
+            </p>
+            <a class="btn btn--white" id="hh-button" href="#" target="_blank" rel="noopener noreferrer">Открыть резюме</a>
+          </div>
+          <div class="card">
+            <h3 style="margin-top: 0; font-size: 28px">Почему со мной удобно работать</h3>
+            <p class="muted">
+              Я объединяю научную экспертизу, управленческий подход и понимание требований к качеству. Это позволяет создавать не формальные документы, а рабочую систему, которую можно внедрить, поддерживать и успешно предъявить на проверке.
+            </p>
+            <p class="muted mb-0">
+              Такой формат особенно ценен для лабораторий, которым нужен не просто консультант, а партнер, понимающий и методологию, и практику реальной работы.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="card">
+          <div class="contacts__grid">
+            <div>
+              <span class="section-label">Контакты</span>
+              <h2 class="section-title">Готова обсудить ваш проект</h2>
+              <p class="section-text">
+                Если вам нужно оснастить лабораторию, разработать СМК, подготовиться к ПК или аттестации, выстроить документацию и процессы — свяжитесь со мной удобным способом.
+              </p>
+            </div>
+            <div class="contacts-list" id="contacts-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" id="footer-text"></div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // ВСЕ ДАННЫЕ ДЛЯ БЫСТРОГО РЕДАКТИРОВАНИЯ — ТОЛЬКО ЗДЕСЬ
+    // ============================================================
+    const DATA = {
+      profile: {
+        name: 'Соколова Анастасия',
+        role: 'Эксперт по запуску, развитию и сопровождению лабораторий',
+        shortRole: 'Лабораторный консалтинг • СМК • Аттестация',
+        heroTitle: 'Лабораторный консалтинг, который помогает навести порядок, пройти проверку и уверенно развивать лабораторию',
+        heroText: 'Я — магистр биологии, генетик, автор более 10 научных публикаций. Более 5 лет руковожу испытательными лабораториями, в том числе в пищевой отрасли. Помогаю запускать лаборатории под ключ, разрабатывать СМК, готовить подразделения к подтверждению компетентности и аттестации, выстраивать процессы так, чтобы они работали не только на бумаге, но и в ежедневной практике.',
+        email: 'n_sov96@mail.ru',
+        phone: '89089445632',
+        hhLink: 'https://spb.hh.ru/resume/b2e4d6d0ff0804608e0039ed1f496563685842',
+        photo: './photo.jpg'
+      },
+
+      expertise: [
+        'Оснащение лабораторий под ключ: от концепции и подбора оборудования до запуска процессов и документального сопровождения.',
+        'Разработка и внедрение СМК с учетом специфики лаборатории, реальных задач команды и требований к качеству.',
+        'Подготовка к ПК, аттестации и внешним проверкам: анализ рисков, корректирующие действия и сопровождение.',
+        'Оптимизация процессов испытательных лабораторий, включая лаборатории пищевой отрасли.'
+      ],
+
+      stats: [
+        { value: '10+', label: 'научных публикаций' },
+        { value: '5+ лет', label: 'опыт руководства испытательными лабораториями' },
+        { value: '100%', label: 'фокус на практическом результате и соответствии требованиям' }
+      ],
+
+      about: [
+        'В моей работе сочетаются научная строгость, управленческий опыт и глубокое понимание лабораторной практики. Я умею видеть лабораторию не только как набор процедур и оборудования, но и как систему, где важны люди, процессы, документация, риски и готовность к внешней оценке.',
+        'Я помогаю выстраивать устойчивую лабораторную инфраструктуру: от старта проекта и оснащения до внедрения СМК, подготовки персонала, сопровождения на этапах ПК и аттестации. Такой подход снижает хаос, повышает управляемость и помогает руководителю быть уверенным в результате.'
+      ],
+
+      benefits: [
+        'Сильная научная база и публикационная активность',
+        'Опыт управления испытательными лабораториями в реальной операционной среде',
+        'Понимание специфики пищевой отрасли и требований к качеству',
+        'Практический подход: документы, процессы и решения, которые реально внедряются'
+      ],
+
+      services: [
+        {
+          title: 'Оснащение лабораторий под ключ',
+          text: 'Формирую понятную дорожную карту запуска лаборатории: планировка, подбор оборудования, организация потоков, оснащение рабочих мест, документация, обучение и подготовка к полноценному старту.',
+          tags: ['подбор оборудования', 'зонирование', 'логика потоков', 'план запуска']
+        },
+        {
+          title: 'Разработка СМК',
+          text: 'Разрабатываю и внедряю систему менеджмента качества, которая не перегружает команду, а помогает стандартизировать работу, контролировать риски и укреплять доверие к результатам лаборатории.',
+          tags: ['документы СМК', 'процедуры', 'записи', 'внутренний контроль']
+        },
+        {
+          title: 'Подготовка к ПК и аттестации',
+          text: 'Провожу диагностику текущего состояния лаборатории, нахожу слабые места, помогаю устранить несоответствия и сопровождаю на этапе внешней оценки.',
+          tags: ['gap-анализ', 'предаудит', 'корректирующие действия', 'сопровождение']
+        },
+        {
+          title: 'Консалтинг для руководителей лабораторий',
+          text: 'Помогаю выстроить лабораторию как управляемую систему: определить зоны ответственности, усилить процессы, повысить устойчивость работы и подготовить основу для масштабирования.',
+          tags: ['управление', 'процессы', 'команда', 'эффективность']
+        }
+      ],
+
+      steps: [
+        {
+          num: '01',
+          title: 'Диагностика задачи',
+          text: 'Определяем текущую ситуацию, цели проекта, ограничения и требования, чтобы выбрать реалистичное и эффективное решение.'
+        },
+        {
+          num: '02',
+          title: 'Проектирование решения',
+          text: 'Формируем архитектуру процессов, перечень работ, документы, этапы, приоритеты и точки контроля.'
+        },
+        {
+          num: '03',
+          title: 'Внедрение и сопровождение',
+          text: 'Сопровождаю команду в реализации изменений, подготовке к проверкам и закреплении результата в практике.'
+        }
+      ],
+
+      portfolio: [
+        {
+          title: 'Запуск испытательной лаборатории',
+          category: 'Пищевая отрасль',
+          text: 'Разработка структуры работы лаборатории, логики процессов, оснащения и пакета базовой документации.',
+          tags: ['запуск', 'оснащение', 'документация']
+        },
+        {
+          title: 'Внедрение СМК',
+          category: 'Система качества',
+          text: 'Создание комплекта документов, внедрение процедур и настройка понятной системы внутреннего контроля.',
+          tags: ['СМК', 'регламенты', 'качество']
+        },
+        {
+          title: 'Подготовка к аттестации',
+          category: 'Соответствие требованиям',
+          text: 'Анализ готовности лаборатории, устранение рисков и сопровождение команды на этапе внешней оценки.',
+          tags: ['ПК', 'аттестация', 'аудит']
+        }
+      ],
+
+      publications: [
+        {
+          title: 'Исследование вклада полиморфного варианта гена TGFβ в формирование повреждений хромосом у шахтеров Кузбасса',
+          text: 'Научная публикация с размещением на CyberLeninka.',
+          link: 'https://cyberleninka.ru/article/n/issledovanie-vklada-polimorfnogo-varianta-gena-tgf-v-formirovanie-povrezhdeniy-hromosom-u-shahterov-kuzbassa/viewer'
+        },
+        {
+          title: 'Публикация в журнале ИРИОХ',
+          text: 'Материал в научном журнале с доступом к карточке статьи и полному описанию.',
+          link: 'https://www.journal-irioh.ru/jour/article/view/1465?locale=ru_RU'
+        },
+        {
+          title: 'Публикация в Russian Journal of Human and Animal Sciences',
+          text: 'Научная статья с доступом через страницу журнала.',
+          link: 'https://www.rjhas.ru/jour/article/view/1180?locale=ru_RU'
+        }
+      ]
+    };
+
+    function el(id) {
+      return document.getElementById(id);
+    }
+
+    function renderList(list, template) {
+      return list.map(template).join('');
+    }
+
+    function render() {
+      const profilePhoto = el('profile-photo');
+      profilePhoto.src = DATA.profile.photo;
+      // Header / Hero
+      el('brand-name').textContent = DATA.profile.name;
+      el('brand-role').textContent = DATA.profile.shortRole;
+      el('hero-title').textContent = DATA.profile.heroTitle;
+      el('hero-text').textContent = DATA.profile.heroText;
+
+      const emailButton = el('email-button');
+      emailButton.href = `mailto:${DATA.profile.email}`;
+      emailButton.textContent = `Написать: ${DATA.profile.email}`;
+
+      const phoneButton = el('phone-button');
+      phoneButton.href = `tel:${DATA.profile.phone}`;
+      phoneButton.textContent = `Позвонить: ${DATA.profile.phone}`;
+
+      const hhButton = el('hh-button');
+      hhButton.href = DATA.profile.hhLink;
+
+      el('hero-expertise').innerHTML = renderList(DATA.expertise, item => `
+        <div class="hero-card__item">${item}</div>
+      `);
+
+      // Stats
+      el('stats-list').innerHTML = renderList(DATA.stats, item => `
+        <div class="stat">
+          <div class="stat__value">${item.value}</div>
+          <div class="stat__label">${item.label}</div>
+        </div>
+      `);
+
+      // About
+      el('about-text').innerHTML = renderList(DATA.about, item => `
+        <p class="muted">${item}</p>
+      `);
+
+      el('benefits-list').innerHTML = renderList(DATA.benefits, (item, index) => `
+        <div class="benefit">
+          <div class="benefit__num">0${index + 1}</div>
+          <h3>${item}</h3>
+          <p class="muted small mb-0">Этот блок легко менять под ваши сильные стороны, отрасли и формат работы.</p>
+        </div>
+      `);
+
+      // Services
+      el('services-list').innerHTML = renderList(DATA.services, item => `
+        <div class="service">
+          <h3>${item.title}</h3>
+          <p class="muted">${item.text}</p>
+          <div class="service__tags">
+            ${renderList(item.tags, tag => `<span class="tag">${tag}</span>`)}
+          </div>
+        </div>
+      `);
+
+      // Steps
+      el('steps-list').innerHTML = renderList(DATA.steps, item => `
+        <div class="step">
+          <div class="step__num">${item.num}</div>
+          <h3>${item.title}</h3>
+          <p class="muted mb-0">${item.text}</p>
+        </div>
+      `);
+
+      // Portfolio
+      el('portfolio-list').innerHTML = renderList(DATA.portfolio, item => `
+        <div class="portfolio-card">
+          <div class="portfolio-card__cover"></div>
+          <div class="small" style="text-transform: uppercase; letter-spacing: .14em; color: #2fa5b3; font-weight: 700;">${item.category}</div>
+          <h3>${item.title}</h3>
+          <p class="muted">${item.text}</p>
+          <div class="portfolio-card__tags">
+            ${renderList(item.tags, tag => `<span class="tag tag--violet">${tag}</span>`)}
+          </div>
+        </div>
+      `);
+
+      // Publications
+      el('publications-list').innerHTML = renderList(DATA.publications, item => `
+        <div class="publication">
+          <h3 style="margin-top: 0">${item.title}</h3>
+          <p class="muted small">${item.text}</p>
+          <a class="btn btn--white" href="${item.link}" target="_blank" rel="noopener noreferrer" style="border: 1px solid var(--line); background: var(--accent-soft-2); color: var(--accent-1); margin-top: 10px;">
+            Открыть публикацию
+          </a>
+        </div>
+      `);
+
+      // Contacts
+      el('contacts-list').innerHTML = `
+        <a class="contact" href="mailto:${DATA.profile.email}">
+          <div class="small muted">Почта</div>
+          <h3 style="margin: 10px 0 0; word-break: break-word;">${DATA.profile.email}</h3>
+        </a>
+        <a class="contact" href="tel:${DATA.profile.phone}">
+          <div class="small muted">Телефон</div>
+          <h3 style="margin: 10px 0 0;">${DATA.profile.phone}</h3>
+        </a>
+      `;
+
+      // Footer
+      el('footer-text').textContent = `© ${new Date().getFullYear()} ${DATA.profile.name}. Одностраничный лендинг, который легко редактировать и быстро релизовать.`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
